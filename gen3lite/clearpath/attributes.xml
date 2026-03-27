@@ -1,0 +1,51 @@
+<mujoco model="dingo">
+  <asset>
+    <mesh name="omni_chassis_collision" file="omni_chassis_collision.stl"/>
+    <mesh name="wheel_link" file="wheel_link.stl"/>
+    <mesh name="mecanum_wheel" file="mecanum_wheel.stl"/>
+    <mesh name="roller" file="roller.stl"/>
+  </asset>
+  <sensor>
+<!--    <jointpos name="Dingo_position_0" joint="Dingo_0"/>-->
+<!--    <jointpos name="Dingo_position_1" joint="Dingo_1"/>-->
+<!--    <jointpos name="Dingo_position_2" joint="Dingo_2"/>-->
+<!--    <jointpos name="Dingo_position_3" joint="Dingo_3"/>-->
+
+<!--    <jointvel name="Dingo_velocity_0" joint="Dingo_0"/>-->
+<!--    <jointvel name="Dingo_velocity_1" joint="Dingo_1"/>-->
+<!--    <jointvel name="Dingo_velocity_2" joint="Dingo_2"/>-->
+<!--    <jointvel name="Dingo_velocity_3" joint="Dingo_3"/>-->
+
+<!--    <jointactuatorfrc name="Dingo_torque_0" joint="Dingo_0"/>-->
+<!--    <jointactuatorfrc name="Dingo_torque_1" joint="Dingo_1"/>-->
+<!--    <jointactuatorfrc name="Dingo_torque_2" joint="Dingo_2"/>-->
+<!--    <jointactuatorfrc name="Dingo_torque_3" joint="Dingo_3"/>-->
+
+    <jointpos name="Dingo_position_x" joint="base_tx"/>
+    <jointpos name="Dingo_position_y" joint="base_ty"/>
+    <jointpos name="Dingo_position_theta" joint="base_theta"/>
+
+    <jointvel name="Dingo_velocity_x" joint="base_tx"/>
+    <jointvel name="Dingo_velocity_y" joint="base_ty"/>
+    <jointvel name="Dingo_velocity_theta" joint="base_theta"/>
+
+    <jointactuatorfrc name="Dingo_torque_x" joint="base_tx"/>
+    <jointactuatorfrc name="Dingo_torque_y" joint="base_ty"/>
+    <jointactuatorfrc name="Dingo_torque_theta" joint="base_theta"/>
+  </sensor>
+  <actuator>
+<!--    <motor name="Dingo_torque_0" joint="Dingo_0"/>-->
+<!--    <motor name="Dingo_torque_1" joint="Dingo_1"/>-->
+<!--    <motor name="Dingo_torque_2" joint="Dingo_2"/>-->
+<!--    <motor name="Dingo_torque_3" joint="Dingo_3"/>-->
+      <position name="act_base_x" joint="base_tx" kp="100"/>
+      <position name="act_base_y" joint="base_ty" kp="100"/>
+      <position name="act_base_theta" joint="base_theta" kp="50"/>
+      <velocity name="act_v_base_x" joint="base_tx" kv="4"/>
+      <velocity name="act_v_base_y" joint="base_ty" kv="4"/>
+      <velocity name="act_v_base_theta" joint="base_theta" kv="2"/>
+      <motor name="act_torque_x" joint="base_tx" gear="200"/>
+      <motor name="act_torque_y" joint="base_ty" gear="200"/>
+      <motor name="act_torque_theta" joint="base_theta" gear="100"/>
+  </actuator>
+</mujoco>

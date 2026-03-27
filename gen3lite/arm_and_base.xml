@@ -1,0 +1,14 @@
+<mujoco model="arm_and_base">
+    <option gravity="0 0 0"/>
+    <include file="world/attributes.xml"/>
+    <worldbody>
+        <include file="world/world.xml"/>
+        <include file="clearpath/dingo_with_arm.xml"/>
+    </worldbody>
+    <include file="clearpath/attributes.xml"/>
+    <include file="kinova/attributes.xml"/>
+
+    <keyframe>
+        <key name="home" qpos="0. 0. 0. 0. -0.2792  1.308  0.  -1.047  0.  " ctrl="0. 0. 0. 0. -0.2792  1.308  0.  -1.047  0.  "/>
+    </keyframe>
+</mujoco>
