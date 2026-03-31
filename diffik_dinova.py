@@ -4,6 +4,7 @@ import numpy as np
 import time
 import signal
 import sys
+import copy
 import matplotlib.pyplot as plt
 # Integration timestep in seconds. This corresponds to the amount of time the joint
 # velocities will be integrated for to obtain the desired joint positions.
@@ -79,6 +80,10 @@ def main() -> None:
     error_quat = np.zeros(4)
     orientation_desired = np.array([ 0.60734336, -0.35056862,  0.61743061,  0.35639182])  #np.array([0.80, 0.0525, 0.59, -0.06])
 
+    key_name = "home"
+    key_id = model.key(key_name).id
+    q0 = model.key(key_name).qpos
+    q = copy.deepcopy(q0)
     # Define a trajectory for the end-effector site to follow.
     def circle(t: float, r: float, h: float, k: float, f: float) -> np.ndarray:
         """Return the (x, y) coordinates of a circle with radius r centered at (h, k)
@@ -132,16 +137,23 @@ def main() -> None:
                         print("clipped!!")
 
                 # Integrate joint velocities to obtain joint positions.
-                q = data.qpos.copy()
-                mujoco.mj_integratePos(model, q, dq, integration_dt)
+                # q = data.qpos.copy()
+                # mujoco.mj_integratePos(model, q, dq, integration_dt)
+                #
+                # # Set the control signal.
+                q_new = q + dq * dt
+                np.clip(q_new, *model.jnt_range.T, out=q)
 
-                # Set the control signal.
-                np.clip(q, *model.jnt_range.T, out=q)
+                data.qpos[:] = q_new  # or only assign indices you want: data.qpos[dof_ids] = targets
+                data.qvel[:] = 0.0  # clear velocities so inertia doesn't carry motion
+                mujoco.mj_forward(model, data)
 
-                data.ctrl[actuator_ids] = q[dof_ids]
+                q = copy.deepcopy(q_new)
 
-                # Step the simulation.
-                mujoco.mj_step(model, data)
+                # data.ctrl[actuator_ids] = q[dof_ids]
+                #
+                # # Step the simulation.
+                # mujoco.mj_step(model, data)
 
                 q_vel_y.append(data.qvel[1])
                 q_y_desired.append(dq[1])
