@@ -1,0 +1,18 @@
+[project]
+name = "mjctrl"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Saray",email = "saraybakker@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco (>=3.6.0,<4.0.0)",
+    "matplotlib (>=3.10.8,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
